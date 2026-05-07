@@ -1,0 +1,9 @@
+all:
+	nvcc -arch=sm_80 -rdc=true --expt-extended-lambda ./logup.cu /data2/cyx/verfcnn/BatchZK/depends/libstl-cuda/memory.cu /data2/cyx/verfcnn/BatchZK/common/utils.cu /data2/cyx/verfcnn/BatchZK/mini-mp-cuda/mini-mp-cuda.cu  -o logup
+
+
+sumcheck:
+	nvcc -arch=sm_80 -rdc=true --expt-extended-lambda ./sumcheck.cu /data2/cyx/verfcnn/BatchZK/depends/libstl-cuda/memory.cu /data2/cyx/verfcnn/BatchZK/common/utils.cu /data2/cyx/verfcnn/BatchZK/mini-mp-cuda/mini-mp-cuda.cu  -o sumcheck
+
+test:
+	nvcc -o sumcheck -I. -I.. -I../.. -I../sumcheck sumcheck.cu -std=c++17
